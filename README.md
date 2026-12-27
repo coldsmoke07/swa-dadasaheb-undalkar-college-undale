@@ -27,6 +27,21 @@ ffmpeg -i assets/video_1.mp4 -c:v libvpx-vp9 -crf 38 -b:v 0 -deadline good -cpu-
 ffmpeg -i assets/logo.png -frames:v 1 -vf "scale=64:64:flags=lanczos" favicon.ico
 ```
 
+The seven campus photos were converted from the original 1600x900 JPEGs without resizing. This preserves the full image dimensions and visual detail while WebP compression reduces transfer size.
+
+```bash
+ffmpeg -i "WhatsApp Image 2026-12-27 at 2.14.23 PM (1).jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-main-courtyard.webp
+ffmpeg -i "WhatsApp Image 2026-12-27 at 2.14.23 PM (2).jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-new-building.webp
+ffmpeg -i "WhatsApp Image 2026-12-27 at 2.14.23 PM (3).jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-main-gate.webp
+ffmpeg -i "WhatsApp Image 2026-12-27 at 2.14.23 PM.jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-palm-walkway.webp
+ffmpeg -i "WhatsApp Image 2026-12-27 at 2.14.24 PM (1).jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-corridor-1.webp
+ffmpeg -i "WhatsApp Image 2026-12-27 at 2.14.24 PM.jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-corridor-2.webp
+ffmpeg -i "WhatsApp Image 2026-12-27 at 2.19.26 PM.jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-front-view.webp
+copy assets/images/campus-main-gate.webp assets/images/video-poster.webp
+```
+
+The campus photos are used in the admissions collage, campus slideshow, life gallery, and reel data. `campus-main-gate.webp` is also copied to `video-poster.webp` for the hero poster.
+
 The video command produces a 720p, 24 fps, muted VP9 WebM. No MP4 fallback is needed for current evergreen browsers. For older Safari versions, add a separately compressed H.264 MP4 fallback and a `<source>` element.
 
 ## Rebuild minified code
@@ -64,6 +79,13 @@ The direct location link is active. The `<iframe>` currently uses `src="about:bl
 | `assets/rajabhau_undalkar.png` | 133,581 B | 10,370 B WebP | 92.2% smaller |
 | `assets/video_1.mp4` | 17,679,389 B | 3,735,273 B WebM | 78.9% smaller |
 | `assets/images/video-poster.webp` | 97,370 B | 69,704 B | 28.4% smaller |
+| `campus-main-courtyard.webp` | 601,459 B JPEG | 355,000 B WebP | 1600x900 preserved |
+| `campus-new-building.webp` | 487,601 B JPEG | 259,000 B WebP | 1600x900 preserved |
+| `campus-main-gate.webp` | 515,862 B JPEG | 260,000 B WebP | 1600x900 preserved |
+| `campus-palm-walkway.webp` | 735,379 B JPEG | 471,000 B WebP | 1600x900 preserved |
+| `campus-corridor-1.webp` | 466,788 B JPEG | 236,000 B WebP | 1600x900 preserved |
+| `campus-corridor-2.webp` | 469,388 B JPEG | 228,000 B WebP | 1600x900 preserved |
+| `campus-front-view.webp` | 655,472 B JPEG | 396,000 B WebP | 1600x900 preserved |
 | `css/style.min.css` | inline CSS | 21,372 B | extracted/minified |
 | `js/main.min.js` | inline JS | 56,457 B | extracted/minified |
 
