@@ -38,6 +38,9 @@ ffmpeg -i "WhatsApp Image 2026-12-27 at 2.14.24 PM (1).jpeg" -frames:v 1 -c:v li
 ffmpeg -i "WhatsApp Image 2026-12-27 at 2.14.24 PM.jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-corridor-2.webp
 ffmpeg -i "WhatsApp Image 2026-12-27 at 2.19.26 PM.jpeg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/campus-front-view.webp
 copy assets/images/campus-main-gate.webp assets/images/video-poster.webp
+
+ffmpeg -i "Gemini_Generated_Image.png" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/sports-athletics-main.webp
+ffmpeg -i "images.jpg" -frames:v 1 -c:v libwebp -quality 82 -compression_level 6 assets/images/sports-playground.webp
 ```
 
 The campus photos are used in the admissions collage, campus slideshow, life gallery, and reel data. `campus-main-gate.webp` is also copied to `video-poster.webp` for the hero poster.
@@ -86,6 +89,8 @@ The direct location link is active. The `<iframe>` currently uses `src="about:bl
 | `campus-corridor-1.webp` | 466,788 B JPEG | 236,000 B WebP | 1600x900 preserved |
 | `campus-corridor-2.webp` | 469,388 B JPEG | 228,000 B WebP | 1600x900 preserved |
 | `campus-front-view.webp` | 655,472 B JPEG | 396,000 B WebP | 1600x900 preserved |
+| `sports-athletics-main.webp` | 10,363,236 B PNG | 1,060,000 B WebP | 2688x1512 preserved |
+| `sports-playground.webp` | 68,330 B JPEG | 76,000 B WebP | 675x453 preserved |
 | `css/style.min.css` | inline CSS | 21,372 B | extracted/minified |
 | `js/main.min.js` | inline JS | 56,457 B | extracted/minified |
 
